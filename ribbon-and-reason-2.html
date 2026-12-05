@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribbon &amp; Reason</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE occasion: a playful holiday quiz, warm and festive, still easy to answer
+   IDEA a snowy winter gift card: the order form behind every well-chosen present
+   PICTURE the quiz card itself, with a sleigh flying along the progress track toward a gift
+   COLOUR winter wonderland: ice blue ground, navy ink, white snow cards, berry red and sky blue accents
+   TYPE Fredoka display + Nunito for reading
+   LAYOUT title band with drawing, sleigh track, one quiz column up to 820px; results grid to 1120px */
+:root{--bg:#d6eafa;--bg2:#b9d9f2;--ink:#0f2747;--card:#fff;--cink:#0f2747;--muted:#4d6585;--acc:#1f5fae;--acck:#fff;--acc2:#8fc6ee;--line:#cfe2f2;--tint:#eef6fd;--g1:#e0475b;--g2:#1f5fae;--g3:#8fc6ee;--rib:#fff;--wire:#5b7aa0;--df:'Fredoka',system-ui,sans-serif;--qf:'Fredoka',system-ui,sans-serif;--r:26px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+button,input{font:inherit}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+#snow i{box-shadow:0 0 0 1px #a9cdea}
+@keyframes fall{to{transform:translate3d(24px,105vh,0)}}
+.wrap{position:relative;z-index:1}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+
+<style>
+.lights{display:block;width:100%;height:34px}
+header{padding-block:6px clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;max-width:1120px;margin:0 auto}
+h1{font-family:var(--df);font-weight:700;font-size:clamp(42px,7vw,70px);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+header p{margin:8px 0 0;font-size:17px;max-width:52ch;opacity:.92}
+.deco{display:block;width:clamp(84px,14vw,150px);height:auto}
+.edge{height:14px}
+.edge{background:radial-gradient(circle at 12px 0,#fff 11px,transparent 12px) 0 0/24px 14px}
+</style>
+<svg class="lights" aria-hidden="true"><defs><pattern id="lp" width="200" height="34" patternUnits="userSpaceOnUse"><path d="M0 6Q25 18 50 6Q75 18 100 6Q125 18 150 6Q175 18 200 6" fill="none" stroke="var(--wire)" stroke-width="2"/><g><rect x="22" y="10" width="6" height="5" rx="1" fill="#556"/><ellipse cx="25" cy="21" rx="4.5" ry="7" fill="#ff4d5e"/><rect x="72" y="10" width="6" height="5" rx="1" fill="#556"/><ellipse cx="75" cy="21" rx="4.5" ry="7" fill="#ffd23f"/><rect x="122" y="10" width="6" height="5" rx="1" fill="#556"/><ellipse cx="125" cy="21" rx="4.5" ry="7" fill="#3ddc97"/><rect x="172" y="10" width="6" height="5" rx="1" fill="#556"/><ellipse cx="175" cy="21" rx="4.5" ry="7" fill="#4da3ff"/></g></pattern></defs><rect width="100%" height="34" fill="url(#lp)"/></svg>
+<header class="band">
+  <div>
+    <h1>Ribbon &amp; Reason</h1>
+    <p>A few questions about one person, then at least 10 gift ideas picked for them.</p>
+  </div>
+  <svg class="deco d-wonder" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#1f5fae" stroke-width="6" stroke-linecap="round" fill="none"><path id="arm" d="M60 60V10M60 28L48 16M60 28L72 16M60 44L50 36M60 44L70 36"/><use href="#arm" transform="rotate(60 60 60)"/><use href="#arm" transform="rotate(120 60 60)"/><use href="#arm" transform="rotate(180 60 60)"/><use href="#arm" transform="rotate(240 60 60)"/><use href="#arm" transform="rotate(300 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#fff" stroke="#1f5fae" stroke-width="4"/></svg>
+</header>
+<div class="edge" aria-hidden="true"></div>
+
+<style>
+main{padding-block:clamp(20px,3vw,36px) 40px}
+.track{position:relative;height:66px;max-width:820px;margin:0 auto 8px}
+.track .ln{position:absolute;left:14px;right:58px;top:50px;border-top:3px dotted color-mix(in srgb,var(--ink) 55%,transparent)}
+.track .dot{position:absolute;top:45px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--bg);border:3px solid color-mix(in srgb,var(--ink) 60%,transparent)}
+.track .dot.on{background:var(--acc2);border-color:var(--acc2)}
+.sleigh{position:absolute;top:4px;width:66px;margin-left:-40px;transition:left .6s cubic-bezier(.3,.9,.4,1)}
+.goal{position:absolute;right:0;top:12px;width:52px}
+.card{position:relative;max-width:820px;margin:0 auto;background:var(--card);color:var(--cink);border-radius:var(--r);padding:clamp(20px,4vw,40px);box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 40px -24px rgba(0,0,0,.5)}
+.qn{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--muted)}
+.qt{font-family:var(--qf);font-weight:800;font-size:clamp(26px,3.6vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.qt{font-weight:600}
+.qs{margin:8px 0 0;color:var(--muted)}
+.body{margin-top:22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;padding:14px 16px;min-height:60px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--cink);cursor:pointer;position:relative}
+.opt b{font-size:17px;line-height:1.25}
+.opt span{font-size:14px;color:var(--muted);line-height:1.35}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--tint);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt[aria-pressed=true]::after{content:'';position:absolute;top:12px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.opt:focus-visible,.chip:focus-visible,.btn:focus-visible,.inp:focus-visible,.find:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.opts.big .opt{align-items:center;text-align:center;min-height:180px;gap:6px}
+.opts.big svg{width:72px;height:72px;margin-bottom:6px}
+.opts.money .opt b{font-size:22px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--cink);cursor:pointer;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acck)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.count{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.lab{display:block;font-weight:700;margin:18px 0 6px}
+.lab span{font-weight:400;color:var(--muted)}
+.inp{width:100%;max-width:460px;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--cink)}
+.welcome{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.welcome svg{width:100%;height:auto}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 24px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:var(--acck);font-weight:800;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.nav .btn:last-child{margin-left:auto}
+@media(max-width:600px){.welcome{grid-template-columns:1fr;gap:12px}.welcome svg{max-width:160px}.opts.big .opt{min-height:140px}}
+</style>
+<style>
+.cl{padding:8px 0 4px}
+.cv{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cv b{font-family:var(--df);font-size:clamp(56px,9vw,80px);line-height:1;color:var(--acc)}
+.cv span{font-size:22px;font-weight:800}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--g3),var(--g1));margin:12px 0;cursor:pointer}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:38px;height:38px;border-radius:50%;background:var(--card);border:5px solid var(--acc);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.rng::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--card);border:5px solid var(--acc);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.rng:focus-visible{outline:3px solid var(--acc2);outline-offset:6px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.scale div{padding:8px 10px;border-radius:10px;background:var(--tint);font-size:14px;line-height:1.3;color:var(--muted)}
+.scale div b{display:block;color:var(--cink);font-size:13px}
+.scale div.on{background:var(--acc);color:var(--acck)}
+.scale div.on b{color:var(--acck)}
+.hint{margin:14px 0 0;font-size:15px;color:var(--muted)}
+@media(max-width:600px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="band">
+  <div class="track" id="track" aria-hidden="true"></div>
+  <section class="card" id="quiz" aria-live="polite"></section>
+  <section id="results" hidden></section>
+</main>
+
+<style>
+#results{max-width:1120px;margin:0 auto}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}
+.rh h2{font-family:var(--df);font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.sum li{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{background:var(--card);color:var(--cink);border-color:var(--card)}
+.acts .btn.main{background:var(--acc);color:var(--acck);border-color:var(--acc)}
+.gift{background:var(--card);color:var(--cink);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;position:relative}
+.gpic{position:relative}
+.gpic svg{width:78px;height:78px}
+.gno{position:absolute;top:-6px;left:-6px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--acc);color:var(--acck);font-weight:800;font-size:14px;display:grid;place-items:center}
+.gift h3{margin:0;font-size:18px;line-height:1.25}
+.pr{margin:4px 0 0;font-weight:800;color:var(--acc);white-space:nowrap}
+.pr em{font-style:normal;font-weight:700;font-size:13px;color:var(--muted);white-space:normal}
+.gd{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.why{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:10px 0 0;padding:0}
+.why li{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--cink)}
+.touch{margin:10px 0 0;font-size:14px;padding:8px 10px;border-radius:10px;border:1px dashed var(--line)}
+.find{display:inline-block;margin-top:12px;font-weight:800;color:var(--cink);text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:2px;padding:4px 0}
+.gift.top{grid-template-columns:150px minmax(0,1fr);padding:clamp(20px,3vw,32px);gap:clamp(16px,3vw,32px);margin-bottom:14px;align-items:center}
+.gift.top .gpic svg{width:150px;height:150px}
+.gift.top h3{font-family:var(--df);font-size:clamp(28px,4vw,40px);line-height:1.05}
+.gift.top .gd{font-size:17px}
+.kick{margin:0 0 4px;font-weight:800;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.ex{background:var(--card);color:var(--cink);border-radius:var(--r);padding:18px 20px}
+.ex h4{margin:0 0 6px;font-size:16px}
+.ex p{margin:0;color:var(--muted)}
+.ex blockquote{margin:0;font-size:17px;line-height:1.45;color:var(--cink)}
+.more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+#copybox{width:100%;min-height:160px;margin-top:12px;border-radius:12px;padding:10px;font:14px/1.5 'Nunito',sans-serif}
+@media(max-width:600px){.gift.top{grid-template-columns:1fr;text-align:left}.gift.top .gpic svg{width:110px;height:110px}.gift{grid-template-columns:64px minmax(0,1fr)}.gpic svg{width:64px;height:64px}}
+</style>
+<style>
+footer{max-width:1120px;margin:0 auto;padding-block:8px 30px;font-size:14px;opacity:.85}
+footer p{margin:0}
+</style>
+<footer class="band"><p>Prices are rough US estimates. “Find it” opens a shopping search for that gift.</p></footer>
+</div>
+
+<script id="logic">
+{
+const RAW=[
+["Pour-over coffee kit",40,"g","coffee home","practical classy","useful cozy","b",0,3,"Dripper, filters and a gooseneck kettle for slow mornings.","w"],
+["Specialty coffee subscription, 3 months",60,"gp","coffee","classy nerdy","wow useful","b",1,3,"Fresh beans from a different small roaster each month.",""],
+["Masala chai gift tin",22,"g","coffee food","cozy","cozy","b",0,3,"Loose-leaf chai blends with a little strainer.","u s"],
+["Temperature-control smart mug",130,"g","coffee tech work","practical nerdy","wow useful","b",1,3,"Keeps coffee at their perfect temperature for hours.","w"],
+["Custom mug with an inside joke",18,"px","coffee all","quirky","laugh seen","b",1,3,"Printed with something only they will get.","z"],
+["Insulated travel tumbler",28,"g","coffee travel work","practical","useful","b",0,3,"Leak-proof and keeps drinks hot all day.","u w"],
+["Compact espresso machine",220,"g","coffee","classy","wow","b",2,3,"Café-quality shots at home.",""],
+["Handheld milk frother",14,"g","coffee","practical","useful","b",0,3,"Instant foam for lattes at home.","u"],
+["Loose-leaf tea sampler",14,"g","coffee selfcare","cozy","cozy","b",0,3,"Six teas for six slow evenings.","u w s"],
+["Gourmet snack box",35,"g","food party","cozy quirky","cozy","b",0,3,"Sweet and salty treats from small makers.","u s w"],
+["Hot sauce tasting set",30,"g","food cooking","adventurous quirky","laugh wow","b",0,3,"A flight of sauces from mild to ‘why did I do this’.","s"],
+["Artisan chocolate box",25,"g","food","classy cozy","cozy","b",0,3,"Small-batch chocolates, beautifully boxed.","u s w"],
+["Snacks-around-the-world box",45,"gx","food travel","adventurous","surprise laugh","b",1,3,"Snacks from a country they have never tried.","s"],
+["Giant 5-lb gummy bear",40,"x","food party","quirky","laugh surprise","b",1,3,"Absurd, edible, unforgettable.","s"],
+["Charcuterie board with cheese knives",45,"g","food cooking party","classy","useful wow","b",1,3,"Wood board and knives for easy hosting.","f"],
+["Cookie decorating kit",15,"g","food art cooking","cozy quirky","cozy laugh","b",0,3,"Ready-to-ice cookies and bright icing.","u s"],
+["Food tour for two",140,"e","food travel","adventurous","wow surprise","b",2,3,"A guided tasting walk around the city.",""],
+["Gourmet popcorn tin",15,"g","food movies","cozy","cozy","b",0,3,"Caramel, cheese and kettle corn.","u s w"],
+["Mini hot sauce trio",14,"g","food cooking","adventurous","laugh","b",0,3,"Three heat levels, one dare.","s"],
+["Cocoa jar with candy canes",10,"g","food home","cozy","cozy","b",0,3,"Layered cocoa mix in a festive jar.","u s"],
+["Book picked just for them, with a bookmark",25,"p","books","cozy nerdy","seen","b",1,3,"Add a note on why you chose it.","z"],
+["Blind date with a book",18,"gx","books","quirky cozy","surprise","b",0,3,"A wrapped mystery book with only hints on the cover.","u"],
+["E-reader",140,"g","books travel tech","practical nerdy","wow useful","b",2,3,"Thousands of books in one light device.",""],
+["Personalised library embosser",45,"p","books","classy sentimental","seen wow","b",1,3,"Stamps ‘From the library of…’ into every book.","z"],
+["Book light and reading socks",22,"g","books home","cozy","cozy","b",0,3,"Rechargeable clip light plus thick socks.","u"],
+["Bookstore trip and coffee on you",40,"e","books coffee","cozy","cozy seen","b",2,3,"Browse together, then coffee.",""],
+["Book annotation kit",18,"g","books science work","nerdy","useful","b",0,3,"Sticky tabs, highlighters and a smooth pen.","w"],
+["Engraved metal bookmark",12,"p","books","classy sentimental","seen","b",0,3,"A tiny keepsake for every book.","z"],
+["Three-in-one wireless charging stand",30,"g","tech work","practical","useful","b",0,3,"Phone, earbuds and watch on one stand.","w u"],
+["Bluetooth tracker tags, 2-pack",50,"g","tech travel","practical","useful","b",1,3,"Never lose keys or luggage again.",""],
+["Noise-cancelling earbuds",150,"g","tech music travel fitness","practical glam","wow","b",2,3,"Quiet commutes and focus time.",""],
+["Slim power bank",35,"g","tech travel","practical","useful","b",0,3,"Fast-charging backup battery.","w u"],
+["Mini photo sticker printer",60,"gp","tech art","quirky sentimental","laugh seen","b",1,3,"Prints sticker photos straight from a phone.",""],
+["Retro handheld game console",70,"g","gaming tech","nerdy quirky","wow laugh","b",1,3,"Hundreds of classic games in a pocket.",""],
+["Smart LED light strip",40,"g","tech home gaming","nerdy cozy","cozy wow","b",1,3,"Mood lighting they control from their phone.",""],
+["Desk cable organiser kit",16,"g","tech clean work","practical","useful","b",0,3,"Clips and sleeves to tame cable chaos.","w"],
+["Instant camera and film",90,"g","art travel party","glam sentimental","wow","b",1,3,"Prints memories on the spot.",""],
+["Phone grip and stand",12,"g","tech","practical","useful","b",0,3,"Easier selfies and hands-free videos.","u"],
+["Cashmere-blend scarf",55,"g","fashion","classy cozy","cozy wow","b",1,3,"Soft, timeless, goes with everything.","f"],
+["Fun patterned socks set",14,"gx","fashion","quirky","laugh","b",0,3,"Bold patterns, guaranteed smiles.","u w"],
+["Monogrammed leather card holder",40,"pg","fashion work","classy practical","useful seen","b",0,3,"Slim and polished, initials stamped.","z w"],
+["Statement sunglasses",80,"g","fashion travel","glam","wow","p",2,3,"A pair they would never splurge on.",""],
+["Oversized cozy hoodie",50,"g","fashion home","cozy","cozy","p",2,3,"The one they will live in all winter.",""],
+["Silk scrunchie and sleep mask set",30,"g","fashion selfcare","glam cozy","cozy","p",1,3,"Gentle on hair, great for sleep.",""],
+["Custom embroidered sweatshirt",60,"p","fashion","sentimental quirky","seen laugh","p",2,3,"Stitched with a nickname or inside joke.","z"],
+["Ugly Christmas sweater",35,"x","fashion party","quirky","laugh","b",1,3,"The tackier the better.","u"],
+["Premium leather wallet",75,"g","fashion","classy","useful wow","b",2,3,"An upgrade that lasts for years.",""],
+["Laptop tote bag",35,"g","fashion travel work","glam practical","useful","b",0,3,"Roomy, stylish and fits a laptop.","w"],
+["Cute keychain charm",10,"g","fashion jewelry","quirky glam","laugh","b",0,3,"A bit of personality for their keys.","u"],
+["Initial necklace",45,"p","jewelry fashion","glam sentimental","seen tears","p",1,3,"Dainty pendant with their initial.","z"],
+["Birthstone studs",70,"p","jewelry","glam sentimental","seen wow","p",2,3,"Personal without being too much.",""],
+["Engraved coordinates bracelet",55,"p","jewelry travel","sentimental","tears seen","p",2,3,"Coordinates of a place that matters to you both.","z"],
+["Jewellery travel case",30,"g","jewelry travel clean","practical glam","useful","b",0,3,"Keeps chains untangled on the go.","u"],
+["Matching friendship bracelets",25,"p","jewelry","sentimental quirky","tears seen","p",2,3,"One for them, one for you.","z"],
+["Gold-plated hoops",60,"g","jewelry fashion","glam classy","wow","p",1,3,"Everyday elegance.",""],
+["Engraved watch",180,"p","jewelry fashion","classy sentimental","tears wow","p",3,3,"A message on the back they will see every day.","z"],
+["Minimal tie bar or cufflinks",40,"g","jewelry fashion work","classy","useful","b",0,3,"Polished details for workdays.","w"],
+["Label maker",35,"gx","clean work tech","practical quirky","useful laugh","b",0,3,"For the person who labels the labels.","w"],
+["Cordless handheld vacuum",60,"g","clean home tech","practical","useful","b",1,3,"Crumbs do not stand a chance.",""],
+["Refillable glass cleaning-bottle set",45,"g","clean home","classy practical","useful wow","b",1,3,"Pretty enough to leave on the counter.",""],
+["Drawer and closet organiser set",30,"g","clean home","practical","useful","b",0,3,"Fabric bins and dividers for tidy drawers.",""],
+["UV phone sanitiser",40,"g","clean tech","practical nerdy","useful","b",0,3,"Zaps germs while the phone charges.","w"],
+["Robot vacuum",230,"g","clean tech home","practical nerdy","wow useful","p",2,3,"Cleans while they are out.",""],
+["Professional home cleaning session",120,"e","clean home","practical","wow cozy","p",2,3,"A spotless home with zero effort.",""],
+["Lint roller and fabric shaver kit",14,"g","clean fashion","practical","useful","b",0,3,"Old sweaters look new again.","u"],
+["Smart water bottle",40,"g","fitness work","practical","useful","b",0,3,"Glows to remind them to drink up.","w"],
+["Massage gun",90,"g","fitness selfcare","practical","wow cozy","b",1,3,"Post-workout recovery at home.",""],
+["Yoga mat and strap set",45,"g","fitness selfcare","cozy practical","useful","b",1,3,"Grippy, cushioned, portable.",""],
+["Fitness tracker",120,"g","fitness tech","practical nerdy","wow useful","b",2,3,"Steps, sleep and heart rate on the wrist.",""],
+["Class pack at a local studio",90,"e","fitness","adventurous","wow","b",2,3,"Spin, pilates or climbing, their pick.",""],
+["Gym bag with shoe compartment",45,"g","fitness travel","practical","useful","b",1,3,"Keeps sweaty gear apart.",""],
+["Resistance band set",20,"g","fitness","practical","useful","b",0,3,"A whole gym in a pouch.","u"],
+["Rechargeable hand warmers",15,"g","outdoors travel fitness","practical","useful","b",0,3,"Toasty pockets on cold commutes.","u w"],
+["Sherpa throw blanket",50,"g","home movies","cozy","cozy","b",1,3,"Instant couch comfort.","f"],
+["Winter candle trio",30,"g","home selfcare","cozy classy","cozy","b",0,3,"Pine, vanilla and cedar.","u w"],
+["Heated slippers",40,"g","home","cozy","cozy laugh","b",1,3,"Toasty toes all winter.","f"],
+["Illustrated portrait of their home",65,"p","home art","sentimental","tears seen","b",2,3,"Drawn from a photo you send.","z f"],
+["Hot chocolate bomb set",20,"g","home food","cozy quirky","cozy laugh","b",0,3,"Drop in hot milk and watch them burst.","u s"],
+["Handmade mug and cocoa set",25,"g","home coffee","cozy","cozy","b",0,3,"A potter-made mug with rich cocoa.","u"],
+["Aroma diffuser and oils",40,"g","home selfcare","cozy","cozy","b",1,3,"Calm mist and soft light.",""],
+["Digital photo frame loaded with memories",110,"p","home tech","sentimental","tears","p",2,3,"Fill it with your photos before gifting.","f z"],
+["Scratch-off world map",30,"gp","travel","adventurous","wow seen","b",1,3,"Scratch off every country they visit.",""],
+["Packing cube set",25,"g","travel clean","practical","useful","b",0,3,"Organised suitcases forever.","u"],
+["Travel pillow and eye mask",30,"g","travel","practical cozy","cozy useful","b",0,3,"Sleep anywhere.",""],
+["Personalised passport holder",35,"p","travel","sentimental classy","seen","b",1,3,"Their initials on a leather cover.","z"],
+["Weekend getaway together",300,"e","travel outdoors","adventurous","tears wow surprise","p",3,3,"A cabin or city break for two.",""],
+["Travel journal with photo pockets",28,"p","travel art books","sentimental","seen","b",1,3,"Room for photos, tickets and notes.",""],
+["Universal travel adapter",25,"g","travel tech work","practical","useful","b",0,3,"Works in most countries.","w u"],
+["Watercolour starter kit",35,"g","art","cozy","cozy","b",0,3,"Paints, brushes and good paper.",""],
+["Pottery class together",120,"e","art","adventurous cozy","laugh seen","b",2,3,"Get messy, make mugs.",""],
+["Paint-by-numbers of their own photo",40,"p","art home","sentimental quirky","seen laugh","b",2,3,"A custom kit made from a favourite picture.","z"],
+["Embroidery kit",25,"g","art home","cozy","cozy","b",0,3,"A relaxing stitch-along project.",""],
+["Sketchbook and fineliner set",30,"g","art work","nerdy classy","useful","b",0,3,"For doodles, notes and big ideas.","w"],
+["Holiday sticker pack",8,"gx","art","quirky","laugh","b",0,3,"For laptops, bottles and planners.","u w"],
+["Vinyl of their favourite album",30,"p","music","sentimental classy","seen","b",1,3,"Frame it if they have no record player.",""],
+["Portable waterproof speaker",60,"g","music party outdoors tech","adventurous","wow","b",1,3,"Loud, tough and pocketable.",""],
+["Concert tickets together",160,"e","music party","adventurous glam","wow surprise tears","b",2,3,"See an artist they love, together.",""],
+["Scannable song plaque",35,"p","music","sentimental","tears seen","p",2,3,"Your song on acrylic with a code that plays it.","z"],
+["Kalimba thumb piano",25,"gx","music art","quirky cozy","laugh","b",0,3,"Easy, soothing, oddly addictive.",""],
+["Board game for game night",40,"g","gaming party","quirky","laugh","b",0,3,"A crowd-favourite strategy or party game.","s u"],
+["XL glowing desk mat",30,"g","gaming tech","nerdy","useful","b",0,3,"Desk-wide RGB glow.",""],
+["Escape room for the group",120,"e","gaming party","adventurous quirky","laugh wow","b",2,3,"Solve, panic, celebrate.","s"],
+["Gaming headset",80,"g","gaming tech music","nerdy","wow useful","b",1,3,"Clear voice chat and big sound.",""],
+["Game store gift card",50,"g","gaming","nerdy","useful","b",0,3,"Let them pick the next obsession.","u"],
+["Impossible all-white jigsaw",20,"x","gaming home","quirky nerdy","laugh","b",1,3,"1,000 pieces. No picture.",""],
+["Snake plant in a ceramic pot",30,"g","plants home","cozy practical","cozy","b",0,3,"Nearly impossible to kill.","u w"],
+["Self-watering planter",28,"g","plants home tech","practical","useful","b",0,3,"For busy plant parents.","w"],
+["Windowsill herb garden kit",35,"g","plants cooking","cozy","cozy useful","b",0,3,"Basil, mint and coriander at home.","f"],
+["Monthly plant subscription",70,"g","plants","cozy","wow","b",2,3,"A new plant at their door every month.",""],
+["Fake plant ‘for the plant killer’",20,"x","plants home","quirky","laugh","b",1,3,"With a care card that says ‘do nothing’.","w"],
+["Seed-paper card with wildflower seeds",8,"p","plants all","sentimental cozy","seen","b",0,3,"Plant the card after reading it.","u"],
+["Disco ball planter",30,"x","party plants","glam quirky","laugh","b",1,3,"Plant parent meets party animal.",""],
+["Skincare sampler set",40,"g","selfcare","glam cozy","cozy","p",1,3,"Mini sizes of cult-favourite products.",""],
+["Spa day voucher",150,"e","selfcare","glam cozy","wow tears cozy","p",2,3,"Massage, facial, total reset.",""],
+["Silk pillowcase",40,"g","selfcare fashion","glam","cozy","p",1,3,"Kinder to hair and skin overnight.",""],
+["Bath soak gift box",25,"g","selfcare home","cozy","cozy","b",0,3,"A bath-night ritual in a box.","u"],
+["Gua sha and facial roller",22,"g","selfcare","glam","cozy","p",1,3,"A calming facial routine.",""],
+["Perfume discovery set",60,"g","selfcare fashion","glam classy","wow","p",2,3,"Sample several scents, find a signature.",""],
+["Meditation app, one year",70,"g","selfcare work","cozy practical","useful","b",1,3,"Calmer mornings and better sleep.",""],
+["Lip balm and hand cream duo",12,"g","selfcare","cozy practical","cozy useful","b",0,3,"Winter-proof hands and lips.","u w"],
+["Custom pet portrait",70,"p","pets art","sentimental","tears seen","b",1,3,"Their pet, illustrated.","z"],
+["Matching owner-and-pet bandanas",25,"px","pets fashion","quirky","laugh","b",1,3,"Twinning with their pet.",""],
+["Treat puzzle toy for their pet",20,"g","pets","practical","laugh useful","b",0,3,"Keeps the pet busy and them amused.","u"],
+["Pet camera with treat toss",60,"g","pets tech","nerdy","wow","b",2,3,"Check in and toss a treat from anywhere.",""],
+["Movie night box",35,"g","movies home food","cozy","cozy","b",0,3,"Popcorn, seasonings, candy and a cozy blanket.","u s"],
+["Mini projector",120,"g","movies tech","cozy nerdy","wow","b",2,3,"Turns any wall into a cinema.",""],
+["Streaming service gift card",30,"g","movies","cozy","useful","b",0,3,"A few months of their favourite service.","u"],
+["Scratch-off 100 movies poster",25,"g","movies","quirky","laugh seen","b",1,3,"A bucket list of classics to watch.",""],
+["Cast-iron skillet",45,"g","cooking","practical","useful","b",1,3,"Lasts a lifetime with care.","f"],
+["Global spice blend set",30,"g","cooking food","adventurous","useful","b",0,3,"Spice blends with recipe cards.","u"],
+["Cooking class for two",130,"e","cooking food","adventurous cozy","laugh wow","b",2,3,"Learn a new cuisine together.",""],
+["Family-recipe cutting board",60,"p","cooking home","sentimental","tears","b",2,3,"A handwritten recipe engraved into wood.","f z"],
+["Over-the-top chef apron",22,"x","cooking","quirky","laugh","b",1,3,"Printed with a ridiculous title.","z"],
+["Stand mixer",280,"g","cooking","classy","wow","p",3,3,"The baker’s dream upgrade.",""],
+["Undated planner",25,"g","work","practical","useful","b",0,3,"Plan the year their way.","w u"],
+["Mini zen garden for the desk",25,"g","work plants","cozy","cozy","b",0,3,"Tiny calm on a busy desk.","w"],
+["Weighty premium pen",40,"g","work","classy","useful wow","b",0,3,"Smooth writing, engraving optional.","w z"],
+["‘This meeting could have been an email’ mug",16,"x","work coffee","quirky","laugh","b",0,3,"Office humour, safely sipped.","w"],
+["Meeting bingo notepads",12,"x","work","quirky","laugh","b",0,3,"Tick off ‘you’re on mute’.","w s"],
+["Adjustable laptop stand",35,"g","work tech","practical","useful","b",0,3,"Better posture, cleaner desk.","w"],
+["Desk sarcasm bell",15,"x","work","quirky","laugh","b",1,3,"Ding when needed.","w"],
+["Treat box for the whole team",40,"g","food work party","cozy","cozy laugh","b",0,3,"Something everyone can share.","s w u"],
+["Lunch or coffee on you",30,"e","food coffee work","cozy","seen","b",1,3,"A card that promises a proper catch-up.","w"],
+["Monogrammed leather notebook",35,"p","work books","classy","seen useful","b",0,3,"Their initials on a classic journal.","w z"],
+["Pocket notebook trio",12,"g","work books art","practical","useful","b",0,3,"For lists, ideas and doodles.","w u"],
+["Periodic table coasters",25,"gx","science party","nerdy quirky","laugh","b",0,3,"Chemistry puns included.","w"],
+["Giant microbe plush",20,"x","science","nerdy quirky","laugh","b",0,3,"Cuddly bacteria, scientifically accurate.","w"],
+["DNA double-helix pendant",35,"p","science jewelry","nerdy","seen","p",1,3,"Subtle science jewellery.",""],
+["Microscope or telescope kit",60,"g","science outdoors","nerdy adventurous","wow","b",1,3,"Explore tiny worlds or far ones.",""],
+["Planetarium or science museum day",60,"e","science","nerdy","wow","b",2,3,"A curious day out together.",""],
+["Star map of a night that matters",50,"p","science home","sentimental","tears","b",2,3,"The sky exactly as it was on a special date.","z"],
+["Hiking daypack",60,"g","outdoors travel fitness","adventurous practical","useful","b",1,3,"Light, comfy and trail-ready.",""],
+["Camp mug and headlamp",30,"g","outdoors","adventurous","useful","b",0,3,"Trail coffee after dark.",""],
+["National parks annual pass",80,"g","outdoors travel","adventurous","wow","b",2,3,"A year of park entries.",""],
+["Hot-air balloon ride",250,"e","outdoors travel","adventurous","wow tears surprise","p",3,3,"Sunrise from the sky.",""],
+["Hammock with tree straps",40,"g","outdoors home","cozy adventurous","cozy","b",1,3,"An instant nap spot.",""],
+["Cocktail and mocktail kit",45,"g","party food","glam","laugh wow","b",1,3,"Shaker, recipes and garnishes.",""],
+["Karaoke microphone",30,"gx","party music","quirky","laugh","b",1,3,"Bluetooth mic with a built-in speaker.",""],
+["Party card game",22,"gx","party gaming","quirky","laugh","b",0,3,"Instant icebreaker for game nights.","s u"],
+["Inflatable dinosaur costume",45,"x","party","quirky","laugh","b",2,3,"For holiday parties and pure chaos.",""],
+["Fake gag-product gift box",15,"x","all","quirky","laugh surprise","b",1,3,"An absurd fake box with the real gift hidden inside.","u"],
+["Box-in-a-box-in-a-box wrap",10,"x","all","quirky","laugh surprise","b",1,3,"Ten boxes, one tiny gift, a lot of tape.","u"],
+["Socks printed with your face",25,"x","fashion","quirky","laugh","p",2,3,"So you are always with them.","z"],
+["Emotional support pickle plush",18,"x","all","quirky","laugh","b",0,3,"Weirdly comforting.","u w"],
+["Googly-eyes desk takeover kit",10,"x","work","quirky","laugh surprise","b",1,3,"500 googly eyes for everything they own.","w"],
+["Framed award for something silly",15,"xp","all","quirky sentimental","laugh seen","b",1,3,"‘Most snacks eaten at work’, officially recognised.","z w"],
+["Lump of coal candy",10,"x","food","quirky","laugh","b",1,3,"Hand it over first, real gift second.","u s"],
+["Bacon-scented candle",15,"x","home food","quirky","laugh","b",1,3,"A smell they will never forget.",""],
+["‘Open when…’ letters",15,"p","all","sentimental","tears seen","p",2,3,"Letters for every mood: sad, bored, proud.","z"],
+["Photo book of your year",50,"p","all","sentimental","tears","p",2,3,"Your best photos, printed and captioned.","f z"],
+["Jar of 52 notes",12,"p","all","sentimental","tears seen","p",2,3,"One note to open every week of the year.","z"],
+["Date-night jar with the first date booked",40,"e","all","sentimental adventurous","tears laugh","r",1,3,"Fifty ideas, and the first already planned.",""],
+["Engraved matching keychains",30,"p","jewelry","sentimental","seen","r",1,3,"Two halves of one design.","z"],
+["Illustrated portrait of you two",80,"p","art","sentimental quirky","tears laugh","p",2,3,"Drawn from a favourite photo.","z"],
+["Framed family recipe card",45,"p","cooking","sentimental","tears","p",2,3,"A handwritten recipe turned into wall art.","f"],
+["Fresh flowers and a handwritten card",45,"p","home plants","sentimental glam","tears seen","p",1,3,"Simple, never fails.","f"],
+["Gift card to their favourite café",25,"g","all coffee","practical","useful","b",0,3,"Always welcome, never wrong.","u w"],
+["Ornament with this year on it",15,"gp","home","sentimental cozy","cozy seen","b",0,3,"A keepsake for every December.","u z f"],
+["Donation to a cause they love",30,"g","all","sentimental classy","seen","b",0,3,"For the person who has everything.","u w"]
+];
+const GIFTS=RAW.map((r,id)=>({id,n:r[0],p:r[1],t:r[2].split(''),i:r[3].split(' '),v:r[4].split(' '),r:r[5].split(' '),rel:r[6],c0:r[7],c1:r[8],d:r[9],f:r[10].split(' ').filter(Boolean)}));
+const LIKES={fashion:"Fashion & clothes",jewelry:"Jewellery & accessories",clean:"Neat freak",food:"Foodie & snacks",coffee:"Coffee or chai lover",books:"Bookworm",tech:"Gadgets & tech",fitness:"Fitness & sports",home:"Homebody",travel:"Traveller",art:"Artsy & crafty",music:"Music lover",gaming:"Gamer",plants:"Plant parent",selfcare:"Skincare & self-care",pets:"Pet parent",movies:"Movies & shows",cooking:"Cook or baker",work:"Planners & productivity",science:"Science nerd",outdoors:"Outdoorsy",party:"Life of the party"};
+const VIBES={
+ personal:[{k:"glam",l:"Glam & trendy",s:"Always put together"},{k:"cozy",l:"Cozy homebody",s:"Blankets, tea, comfort"},{k:"adventurous",l:"Adventurous",s:"First to say yes"},{k:"practical",l:"Practical",s:"Loves things that work"},{k:"quirky",l:"Quirky & funny",s:"The group’s comedian"},{k:"sentimental",l:"Big softie",s:"Keeps every card"},{k:"classy",l:"Classy minimalist",s:"Less, but better"},{k:"nerdy",l:"Curious nerd",s:"Deep dives on everything"}],
+ work:[{k:"glam",l:"Polished & stylish",s:"Best-dressed in the room"},{k:"cozy",l:"Calm & chill",s:"Never rattled"},{k:"adventurous",l:"Up for any challenge",s:"Volunteers first"},{k:"practical",l:"Organised & efficient",s:"Inbox zero, always"},{k:"quirky",l:"Office comedian",s:"Keeps meetings fun"},{k:"sentimental",l:"Heart of the team",s:"Remembers birthdays"},{k:"classy",l:"Sleek & minimal",s:"Clean desk, clear mind"},{k:"nerdy",l:"Details & data person",s:"Has a spreadsheet for it"}]};
+const TYPES={
+ personal:[
+  [{k:"p",l:"Thoughtful but low-key",s:"Shows you noticed, without being too much"},{k:"g",l:"Safe crowd-pleaser",s:"Something anyone would enjoy"},{k:"x",l:"Small funny gift",s:"A light joke to break the ice"}],
+  [{k:"p",l:"Personal",s:"Picked just for them"},{k:"g",l:"Generic but great",s:"Quality they will actually use"},{k:"x",l:"Prank or gag gift",s:"Make them laugh first"}],
+  [{k:"p",l:"Personal & meaningful",s:"Something with your story in it"},{k:"g",l:"What they’d never buy themselves",s:"A treat-yourself upgrade"},{k:"x",l:"A prank they’ll never forget",s:"Real gift optional, but nice"},{k:"e",l:"An experience",s:"A day out or a class"}],
+  [{k:"p",l:"Deeply sentimental",s:"Happy-tears territory"},{k:"g",l:"Their wishlist, upgraded",s:"The nicer version of what they want"},{k:"x",l:"Epic prank",s:"Go big, you’ve earned it"},{k:"e",l:"A memory together",s:"Do something side by side"}]],
+ work:[
+  [{k:"g",l:"Polished & professional",s:"Safe, classy, no guesswork"},{k:"p",l:"Small but thoughtful",s:"A little nod that you noticed"},{k:"x",l:"Harmless desk fun",s:"A smile, nothing awkward"}],
+  [{k:"p",l:"Thoughtful",s:"Shows you listen in meetings"},{k:"g",l:"Safe and useful",s:"Desk-worthy and practical"},{k:"x",l:"Office-safe prank",s:"Humour HR would approve"}],
+  [{k:"p",l:"Personal touch",s:"About them, not the job"},{k:"g",l:"A quality classic",s:"Nicer than the usual gift card"},{k:"x",l:"A prank the team talks about",s:"Still office-safe"}],
+  [{k:"p",l:"Personal",s:"They’re basically a friend"},{k:"g",l:"Premium classic",s:"Something genuinely nice"},{k:"x",l:"Legendary office prank",s:"Desk-takeover energy"},{k:"e",l:"Do something together",s:"Lunch, coffee or a class"}]]};
+const FEELS={
+ personal:[
+  [{k:"seen",l:"Touched you noticed"},{k:"laugh",l:"A little laugh"},{k:"useful",l:"Find it genuinely useful"},{k:"cozy",l:"Warm and welcome"}],
+  [{k:"laugh",l:"Laugh out loud"},{k:"seen",l:"“You remembered!”"},{k:"wow",l:"“Ooh, fancy”"},{k:"cozy",l:"Cozy and calm"},{k:"useful",l:"Use it every day"}],
+  [{k:"tears",l:"Happy tears"},{k:"seen",l:"Completely seen"},{k:"laugh",l:"Crack up"},{k:"wow",l:"Wowed"},{k:"cozy",l:"Cozy and loved"},{k:"surprise",l:"Totally surprised"}],
+  [{k:"tears",l:"Happy tears"},{k:"seen",l:"“How did you KNOW?”"},{k:"laugh",l:"Laugh till they cry"},{k:"wow",l:"Jaw on the floor"},{k:"cozy",l:"Like a warm hug"},{k:"surprise",l:"Shocked, the good kind"}]],
+ work:[
+  [{k:"seen",l:"Appreciated"},{k:"useful",l:"Useful at work"},{k:"laugh",l:"A smile at their desk"},{k:"wow",l:"Quietly impressed"}],
+  [{k:"seen",l:"Appreciated"},{k:"useful",l:"Use it daily"},{k:"laugh",l:"A good laugh"},{k:"wow",l:"Impressed"},{k:"cozy",l:"Relaxed after a long week"}],
+  [{k:"laugh",l:"Cracking up"},{k:"seen",l:"Valued as a person"},{k:"wow",l:"Impressed"},{k:"cozy",l:"Relaxed"},{k:"useful",l:"Use it daily"},{k:"surprise",l:"Surprised"}],
+  [{k:"seen",l:"Truly valued"},{k:"laugh",l:"Crying laughing"},{k:"tears",l:"Genuinely moved"},{k:"wow",l:"Impressed"},{k:"cozy",l:"Relaxed"},{k:"surprise",l:"Totally surprised"}]]};
+const BUDGETS={
+ personal:[{k:"0",l:"Under $15",s:"Small and sweet"},{k:"1",l:"$15–30",s:"The sweet spot"},{k:"2",l:"$30–60",s:"Generous"},{k:"3",l:"$60–100",s:"A splurge"},{k:"4",l:"$100–200",s:"A big gift"},{k:"5",l:"$200+",s:"Go all out"}],
+ work:[{k:"0",l:"Under $15",s:"A token of thanks"},{k:"1",l:"$15–30",s:"Classic office range"},{k:"2",l:"$30–60",s:"Generous"},{k:"3",l:"$60–100",s:"For someone special"},{k:"5",l:"$100+",s:"Premium"}]};
+const RELS={
+ personal:[{k:"partner",l:"Partner or spouse"},{k:"dating",l:"Someone I’m dating"},{k:"bestie",l:"Best friend"},{k:"friend",l:"Friend"},{k:"parent",l:"Parent"},{k:"sibling",l:"Sibling"},{k:"grand",l:"Grandparent"},{k:"relative",l:"Cousin or relative"},{k:"roommate",l:"Roommate"}],
+ work:[{k:"boss",l:"Manager or boss"},{k:"colleague",l:"Teammate or colleague"},{k:"report",l:"Someone on my team"},{k:"client",l:"Client"},{k:"mentor",l:"Mentor or professor"},{k:"classmate",l:"Classmate or lab mate"},{k:"secret",l:"Office Secret Santa"}]};
+const SUGGEST={partner:90,dating:55,bestie:88,friend:50,parent:80,sibling:72,grand:70,relative:40,roommate:45,boss:30,colleague:42,report:35,client:15,mentor:45,classmate:45,secret:10};
+const KNOW=[{k:"none",l:"Barely anything",s:"Keep it universal"},{k:"hobby",l:"A hobby or two",s:"I know what they’re into"},{k:"style",l:"Their general vibe",s:"I can guess their personality"}];
+const WHY_T={p:"Personal pick",g:"Crowd-pleaser",x:"Prank-worthy",e:"Experience"};
+const WHY_F={laugh:"Gets a laugh",tears:"Happy-tears potential",wow:"Wow factor",seen:"Feels thoughtful",cozy:"Cozy feels",useful:"Practical",surprise:"Big surprise"};
+const FAMILY=["parent","grand","relative","sibling"];
+const band=p=>p<=15?0:p<=30?1:p<=60?2:p<=100?3:p<=200?4:5;
+const tierOf=v=>v<=25?0:v<=50?1:v<=75?2:3;
+function rank(a){
+  const out=[];
+  const vl=(VIBES[a.branch].find(o=>o.k===a.vibe)||{}).l;
+  for(const g of GIFTS){
+    if(g.rel==="p"&&a.branch==="work") continue;
+    if(g.rel==="r"&&a.rel!=="partner"&&a.rel!=="dating") continue;
+    const gb=band(g.p);
+    if(gb>a.budget+1) continue;
+    let s=0,over=false;const why=[];
+    if(gb>a.budget){s-=14;over=true}else{const d=a.budget-gb;s+=d===0?6:d===1?4:d===2?2:1}
+    const lead=g.i[0];
+    if(lead==="pets"&&!a.likes.includes("pets")) s-=6;
+    if(a.branch==="personal"&&lead==="work"&&!a.likes.includes("work")) s-=4;
+    if(a.tier<g.c0) s-=8*(g.c0-a.tier);
+    if(g.t.includes(a.type)){s+=8;why.push(WHY_T[a.type])}
+    else if(a.type==="x"&&g.r.includes("laugh")) s+=2;
+    else s-=3;
+    for(const k of a.likes){if(g.i.includes(k)){s+=5;why.push(LIKES[k])}}
+    if(g.i.includes("all")) s+=a.likes.length?2:3;
+    if(a.vibe&&g.v.includes(a.vibe)){s+=4;if(vl)why.push(vl)}
+    if(a.feel&&g.r.includes(a.feel)){s+=4;why.push(WHY_F[a.feel])}
+    if(g.f.includes("u")&&(a.know==="none"||a.tier===0)) s+=a.know==="none"?4:2;
+    if(a.branch==="work"&&g.f.includes("w")) s+=3;
+    if(a.branch==="work"&&a.type==="x"&&!g.f.includes("w")) s-=4;
+    if(a.branch==="work"&&g.p>100&&a.tier<3) s-=3;
+    if(g.f.includes("f")&&FAMILY.includes(a.rel)) s+=3;
+    if(g.rel==="r") s+=3;
+    if(a.share&&g.f.includes("s")){s+=4;why.push("Shareable")}
+    if(g.f.includes("z")&&a.detail) s+=2;
+    out.push({g,s,why:[...new Set(why)],over});
+  }
+  out.sort((x,y)=>y.s-x.s||x.g.id-y.g.id);
+  const res=[],later=[],cnt={};
+  for(const o of out){const k=o.g.i[0];if((cnt[k]||0)>=3)later.push(o);else{cnt[k]=(cnt[k]||0)+1;res.push(o)}}
+  return res.concat(later);
+}
+window.GF={GIFTS,LIKES,VIBES,TYPES,FEELS,BUDGETS,RELS,SUGGEST,KNOW,band,tierOf,rank};
+}
+</script>
+
+<script>
+{
+const G=window.GF;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="santa-gift-finder-v1";
+const blank=()=>({name:"",branch:null,rel:null,close:60,touched:false,type:null,know:null,budget:null,feel:null,vibe:null,likes:[],share:null,detail:"",step:0,view:"quiz",page:0});
+let S=blank(),adv=0;
+const TIERS={personal:["Still getting to know them","Friendly","Close","Ride or die"],work:["We barely talk","Friendly hellos","Work buddies","Work bestie"]};
+const RANGES=["0–25","26–50","51–75","76–100"];
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S}))}catch(e){}}
+function load(d){let j=d&&d.S?d:null;if(!j){try{j=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}if(j&&j.S){S=Object.assign(blank(),j.S)}}
+const W=()=>S.branch==="work";
+const B=()=>W()?"work":"personal";
+const tier=()=>G.tierOf(S.close);
+const nm=()=>S.name.trim();
+const N=()=>nm()?esc(nm()):"this person";
+const their=()=>nm()?esc(nm())+"’s":"their";
+const lab=(arr,k)=>(arr.find(o=>o.k===k)||{}).l||"";
+
+function steps(){
+  const t=tier(),a=["name","branch","rel","close","type"];
+  if(t===0)a.push("know");
+  a.push("budget","feel","vibe");
+  if(!(t===0&&S.know==="none"))a.push("likes");
+  if(W()&&t<=1)a.push("share");
+  if(t>=2)a.push("detail");
+  return a;
+}
+function Q(id){
+  const t=tier(),b=B(),w=W(),n=N();
+  const typeT={personal:[`You’re still getting to know ${n}. What kind of gift feels right?`,`What kind of gift are you thinking for ${n}?`,`You two are close. What kind of gift do you want to give?`,`Ride or die. Let’s go big. What kind of gift?`],
+    work:[`You don’t know ${n} well yet, so keep it…`,`What kind of gift fits your friendly work vibe?`,`Work buddies deserve better than a gift card. Pick a direction.`,`Work bestie! What kind of gift?`]};
+  const feelT={personal:[`How do you want ${n} to feel when they open it?`,`When ${n} opens it, you want them to…`,`What reaction are you hoping for?`,`Picture ${n} opening it. What happens?`],
+    work:[`How should ${n} feel when they see it?`,`What reaction are you going for?`,`What reaction are you hoping for from ${n}?`,`Picture ${n} opening it at their desk. What happens?`]};
+  switch(id){
+    case "branch":return{kind:"big",key:"branch",title:`Is ${n} from your personal life or your work life?`,sub:"This decides which set of questions you get.",opts:[{k:"personal",l:"Personal",s:"Family, friends, partner"},{k:"work",l:"Professional",s:"Boss, colleague, client, mentor"}]};
+    case "rel":return{kind:"single",key:"rel",title:w?`How do you know ${n} at work?`:`What is ${n} to you?`,opts:G.RELS[b]};
+    case "close":return{kind:"close",title:w?`How close are you and ${n} at work?`:`How close are you to ${n}?`,sub:"Slide it. The questions that follow change with your answer."};
+    case "type":return{kind:"single",key:"type",title:typeT[b][t],opts:G.TYPES[b][t]};
+    case "know":return{kind:"single",key:"know",title:`How much do you know about ${their()} taste?`,opts:G.KNOW};
+    case "budget":return{kind:"single",key:"budget",cls:"money",title:"What’s your budget?",sub:w?"Office gifts are usually kept modest.":"Prices are rough US estimates.",opts:G.BUDGETS[b]};
+    case "feel":return{kind:"single",key:"feel",title:feelT[b][t],opts:G.FEELS[b][t]};
+    case "vibe":return{kind:"single",key:"vibe",title:w?`What’s ${their()} work personality?`:`Which sounds most like ${n}?`,sub:t===0&&S.know==="none"?"A guess is fine.":"",opts:G.VIBES[b]};
+    case "likes":return{kind:"multi",key:"likes",title:w?`What does ${n} talk about at work?`:`What is ${n} into?`,sub:"Pick up to 3."};
+    case "share":return{kind:"single",key:"share",title:`Should it be something ${n} can share with the team?`,opts:[{k:"yes",l:"Yes, shareable",s:"Treats for the whole desk"},{k:"no",l:"No, just for them",s:"A personal desk gift"}]};
+    case "detail":return{kind:"text",key:"detail",title:w?`Any running joke, or something ${n} always talks about?`:"Got an inside joke, nickname or favourite thing?",sub:"Optional. It goes into the personal touches and the card message."};
+  }
+  return{kind:"name"};
+}
+function ok(id){
+  if(id==="name"||id==="close"||id==="detail")return true;
+  const q=Q(id);
+  if(q.kind==="multi")return S.likes.length>0;
+  return q.opts.some(o=>o.k===S[q.key]);
+}
+const heart=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="27" y="4" width="10" height="9" rx="2" fill="var(--g3)"/><circle cx="32" cy="37" r="23" fill="var(--g1)"/><path d="M47 27a16 16 0 0 1 2 6" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><path d="M32 48C19 40 21 29 27 29C29.5 29 31 31 32 33C33 31 34.5 29 37 29C43 29 45 40 32 48Z" fill="#fff"/></svg>`;
+const brief=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20v-5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v5" fill="none" stroke="var(--g2)" stroke-width="4"/><rect x="7" y="20" width="50" height="36" rx="6" fill="var(--g2)"/><rect x="32" y="20" width="25" height="36" rx="6" fill="#000" opacity=".12"/><rect x="29" y="20" width="6" height="36" fill="var(--g3)"/><path d="M32 21C26 12 16 14 21 20C23 23 29 23 32 21ZM32 21C38 12 48 14 43 20C41 23 35 23 32 21Z" fill="var(--g3)"/></svg>`;
+const stack=`<svg viewBox="0 0 200 190" aria-hidden="true"><ellipse cx="100" cy="182" rx="84" ry="7" fill="#000" opacity=".12"/><rect x="26" y="118" width="148" height="62" rx="6" fill="var(--g1)"/><rect x="100" y="118" width="74" height="62" rx="6" fill="#000" opacity=".12"/><rect x="92" y="118" width="16" height="62" fill="var(--rib)"/><rect x="46" y="72" width="108" height="48" rx="5" fill="var(--g2)"/><rect x="100" y="72" width="54" height="48" rx="5" fill="#000" opacity=".12"/><rect x="46" y="90" width="108" height="12" fill="var(--g3)"/><rect x="68" y="40" width="64" height="34" rx="4" fill="var(--g3)"/><rect x="100" y="40" width="32" height="34" rx="4" fill="#000" opacity=".12"/><rect x="95" y="40" width="10" height="34" fill="var(--g1)"/><path d="M62 42C72 20 92 6 124 12C134 14 138 26 132 34C124 26 114 24 106 28C100 32 96 38 94 42Z" fill="#e2263f"/><rect x="58" y="36" width="80" height="14" rx="7" fill="#fff"/><circle cx="136" cy="32" r="9" fill="#fff"/></svg>`;
+function box(i,size){
+  const c=[["var(--g1)","var(--rib)"],["var(--g2)","var(--g3)"],["var(--g3)","var(--g1)"]][i%3];
+  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><ellipse cx="32" cy="58" rx="24" ry="4" fill="#000" opacity=".14"/><rect x="10" y="26" width="44" height="30" rx="3" fill="${c[0]}"/><rect x="32" y="26" width="22" height="30" rx="3" fill="#000" opacity=".12"/><rect x="6" y="18" width="52" height="11" rx="3" fill="${c[0]}"/><rect x="8" y="19" width="48" height="2.5" rx="1.2" fill="#fff" opacity=".35"/><rect x="28.5" y="18" width="7" height="38" fill="${c[1]}"/><path d="M32 18C24 6 12 8 18 16C21 19 28 19 32 18ZM32 18C40 6 52 8 46 16C43 19 36 19 32 18Z" fill="${c[1]}"/><circle cx="32" cy="18" r="3.5" fill="${c[1]}"/></svg>`;
+}
+const sleighSvg=`<svg class="sleigh" id="sl" viewBox="0 0 66 46" aria-hidden="true"><rect x="22" y="4" width="16" height="14" rx="2" fill="var(--g1)"/><rect x="28" y="4" width="4" height="14" fill="var(--rib)"/><rect x="36" y="9" width="12" height="9" rx="2" fill="var(--g2)"/><path d="M10 16H52Q58 16 58 24V30H18Q10 30 9 22Z" fill="var(--acc2)"/><path d="M34 16H52Q58 16 58 24V30H34Z" fill="#000" opacity=".12"/><path d="M4 38H54Q62 38 63 30" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 30V38M48 30V38" stroke="var(--ink)" stroke-width="3"/></svg>`;
+
+function track(st){
+  const n=st.length,p=S.view==="results"?1:S.step/n;
+  const dots=st.map((_,i)=>`<span class="dot${(S.view==="results"||i<S.step)?" on":""}" style="left:calc(14px + ${i/n} * (100% - 72px))"></span>`).join("");
+  const tr=$("#track");
+  if(!tr.querySelector("#sl"))tr.innerHTML=`<div class="ln"></div><div id="dots"></div>${sleighSvg}<svg class="goal" viewBox="0 0 64 64" aria-hidden="true">${box(0,64).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</svg>`;
+  $("#dots").innerHTML=dots;
+  $("#sl").style.left=`calc(14px + ${p} * (100% - 72px))`;
+}
+function optsHtml(q,cls){
+  return `<div class="opts ${cls||""}">${q.opts.map(o=>`<button type="button" class="opt" data-key="${q.key}" data-k="${o.k}" aria-pressed="${String(S[q.key])===o.k}">${q.kind==="big"?(o.k==="personal"?heart:brief):""}<b>${o.l}</b>${o.s?`<span>${o.s}</span>`:""}</button>`).join("")}</div>`;
+}
+function closeHtml(){
+  const b=B(),t=tier();
+  return `<div class="cl"><div class="cv"><b id="cnum">${S.close}</b><span id="ctier">${TIERS[b][t]}</span></div>
+  <label for="cr" class="qs" style="display:block;margin:0">Closeness from 0 to 100</label>
+  <input type="range" class="rng" id="cr" min="0" max="100" step="1" value="${S.close}">
+  <div class="scale" id="scale">${TIERS[b].map((l,i)=>`<div class="${i===t?"on":""}"><b>${RANGES[i]}</b>${l}</div>`).join("")}</div>
+  <p class="hint">Each range gets its own set of questions.</p></div>`;
+}
+function renderQuiz(st){
+  const id=st[S.step],last=S.step===st.length-1;
+  let h="";
+  if(id==="name"){
+    h=`<div class="welcome">${stack}<div><h2 class="qt">Who are we shopping for?</h2><p class="qs">Answer a few quick questions and the elves will pick at least 10 gifts that suit them.</p>
+    <label class="lab" for="nm">Their name or nickname <span>(optional)</span></label><input id="nm" class="inp" maxlength="30" autocomplete="off" placeholder="For example, Priya" value="${esc(S.name)}"></div></div>`;
+  }else{
+    const q=Q(id);
+    h=`<p class="qn">Question ${S.step} of ${st.length-1}</p><h2 class="qt" tabindex="-1" id="qh">${q.title}</h2>${q.sub?`<p class="qs">${q.sub}</p>`:""}<div class="body">`;
+    if(q.kind==="big")h+=optsHtml(q,"big");
+    else if(q.kind==="single")h+=optsHtml(q,q.cls);
+    else if(q.kind==="close")h+=closeHtml();
+    else if(q.kind==="multi"){const full=S.likes.length>=3;h+=`<div class="chips">${Object.entries(G.LIKES).map(([k,l])=>{const on=S.likes.includes(k);return `<button type="button" class="chip" data-like="${k}" aria-pressed="${on}"${full&&!on?" disabled":""}>${l}</button>`}).join("")}</div><p class="count">${S.likes.length} of 3 picked</p>`}
+    else if(q.kind==="text")h+=`<label class="lab" for="dt" style="margin-top:0">Something only you’d know</label><input id="dt" class="inp" maxlength="60" autocomplete="off" placeholder="For example, ‘Captain Chai’ or ‘the Goa trip’" value="${esc(S.detail)}">`;
+    h+="</div>";
+  }
+  const nextL=id==="name"?"Start the quiz":last?(id==="detail"&&!S.detail.trim()?"Skip and show my gifts":"Show my gifts"):"Next";
+  h+=`<div class="nav">${S.step>0?`<button type="button" class="btn ghost" id="back">Back</button>`:""}<button type="button" class="btn" id="next"${ok(id)?"":" disabled"}>${nextL}</button></div>`;
+  $("#quiz").innerHTML=h;
+}
+function answers(){
+  const t=tier();
+  return{branch:B(),rel:S.rel,tier:t,type:S.type,budget:+S.budget,feel:S.feel,vibe:S.vibe,likes:t===0&&S.know==="none"?[]:S.likes.slice(),share:S.share==="yes",know:S.know,detail:S.detail.trim()};
+}
+const TIPS={boss:"Gifting up: keep it modest, or join a group gift from the team.",client:"Many companies have rules on client gifts, so check the policy before you send anything.",report:"Give everyone on your team something similar so nobody feels left out.",secret:"Stick to the group’s price limit. Edible treats are the safest bet.",mentor:"A handwritten note about what they taught you often means more than the gift.",classmate:"Small and fun wins. A shared snack box goes a long way.",colleague:"If the team is swapping gifts, keep yours in the same price range.",partner:"Pair it with a handwritten card. That’s the part that gets kept.",dating:"Early days? Thoughtful beats expensive. Keep it light.",parent:"Add a printed photo or a note. Families keep those for years.",grand:"Add a printed photo or a note. Families keep those for years."};
+const WRAPS={p:"Plain kraft paper, a sprig of pine and a handwritten tag with a memory you share.",g:"Kraft paper, red twine and a cinnamon stick looks expensive for almost nothing.",x:"A box in a box in a box. Then add more tape.",e:"Print the booking as a ‘ticket’ and tuck it into a card or a small box."};
+function cardMsg(a){
+  const n=nm()||"you",w=a.branch==="work";
+  const base={personal:[`Merry Christmas, ${n}! So glad our paths crossed this year.`,`Merry Christmas, ${n}! This made me think of you straight away.`,`${n}, this year was better with you in it. Merry Christmas!`,`${n}, nobody gets me like you do. Merry Christmas, always.`],work:[`Happy holidays, ${n}, and thank you for all you do.`,`Happy holidays, ${n}! Thanks for making work a little brighter.`,`Happy holidays, ${n}! The workweek would be a lot duller without you.`,`${n}, work bestie for life. Happy holidays!`]};
+  let m=base[a.branch][a.tier];
+  if(a.type==="x")m=`Merry Christmas, ${n}. Before you say anything: yes, there is a real gift. Probably.`;
+  if(a.type==="e")m=w?`${n}, your gift is a long lunch on me. Happy holidays!`:`${n}, your gift isn’t in the box. It’s a day out with me. Merry Christmas!`;
+  if(a.detail&&a.tier>=2)m+=` P.S. ${a.detail}.`;
+  return esc(m);
+}
+function giftCard(o,no,a,top){
+  const g=o.g,q=encodeURIComponent(g.n.replace(/[‘’]/g,"")+" gift");
+  const touch=g.f.includes("z")?(a.detail?`Make it theirs: add “${esc(a.detail)}”.`:a.tier>=1?"Personalise it with a name, date or inside joke.":""):"";
+  return `<article class="gift${top?" top":""}"><div class="gpic">${box(g.id,top?150:78)}<span class="gno">${no}</span></div><div>${top?`<p class="kick">Our top pick</p>`:""}<h3>${esc(g.n)}</h3><p class="pr">about $${g.p}${o.over?` <em>· a little over budget</em>`:""}</p><p class="gd">${esc(g.d)}</p>${o.why.length?`<ul class="why">${o.why.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${touch?`<p class="touch">${touch}</p>`:""}<a class="find" href="https://www.google.com/search?tbm=shop&amp;q=${q}" target="_blank" rel="noopener">Find it</a></div></article>`;
+}
+let current=[];
+function renderResults(){
+  const a=answers(),all=G.rank(a),per=12,pages=Math.max(1,Math.floor(all.length/per)),pg=S.page%pages;
+  current=all.slice(pg*per,pg*per+per);
+  const b=B(),relL=lab(G.RELS[b],S.rel),tierL=TIERS[b][a.tier];
+  const tl=lab(G.TYPES[b][a.tier],S.type),bl=lab(G.BUDGETS[b],S.budget),fl=lab(G.FEELS[b][a.tier],S.feel),vl=lab(G.VIBES[b],S.vibe);
+  const sum=[b==="work"?"Professional":"Personal",relL,`${S.close}/100, ${tierL}`,tl,bl,fl,vl,...a.likes.map(k=>G.LIKES[k])].filter(Boolean);
+  const who=nm()?esc(nm()):"them";
+  const tip=TIPS[S.rel]||(b==="work"?"Keep the gift receipt and skip anything too personal.":"Take the price tag off and keep a gift receipt, just in case.");
+  const start=pg===0;
+  $("#results").innerHTML=`<div class="rh"><div><h2>${per} gift ideas for ${who}</h2><ul class="sum">${sum.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="acts"><button type="button" class="btn" data-act="edit">Change answers</button><button type="button" class="btn" data-act="copy">Copy list</button><button type="button" class="btn main" data-act="new">Shop for someone else</button></div></div>
+  ${start?giftCard(current[0],1,a,true):""}
+  <div class="grid">${current.slice(start?1:0).map((o,i)=>giftCard(o,pg*per+i+(start?2:1),a,false)).join("")}</div>
+  <div class="extras"><div class="ex"><h4>Card message idea</h4><blockquote>${cardMsg(a)}</blockquote></div><div class="ex"><h4>Wrapping idea</h4><p>${WRAPS[a.type]||WRAPS.g}</p></div><div class="ex"><h4>Good to know</h4><p>${tip}</p></div></div>
+  <div class="more">${pages>1?`<button type="button" class="btn" data-act="more" style="background:var(--card);color:var(--cink);border-color:var(--card)">Show 12 more ideas (${pg+1} of ${pages})</button>`:""}</div><div id="copywrap"></div>`;
+}
+function render(){
+  const st=steps();
+  S.step=Math.max(0,Math.min(S.step,st.length-1));
+  const res=S.view==="results";
+  $("#quiz").hidden=res;$("#results").hidden=!res;
+  if(res)renderResults();else renderQuiz(st);
+  track(st);
+  save();
+}
+function focusQ(){const h=$("#qh");if(h)h.focus({preventScroll:true})}
+function next(){
+  const st=steps(),id=st[S.step];
+  if(!ok(id))return;
+  if(S.step>=st.length-1){S.view="results";S.page=0;render();$("main").scrollIntoView({behavior:"smooth"});return}
+  S.step++;render();focusQ();
+}
+function choose(key,k){
+  const prev=S[key];S[key]=k;
+  if(key==="branch"&&prev!==k){S.rel=null;S.type=null;S.feel=null;S.vibe=null;S.budget=null;S.share=null;S.touched=false}
+  if(key==="rel"&&!S.touched)S.close=G.SUGGEST[k]??60;
+  render();clearTimeout(adv);adv=setTimeout(next,280);
+}
+document.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o){choose(o.dataset.key,o.dataset.k);return}
+  const c=e.target.closest(".chip");
+  if(c){const k=c.dataset.like,i=S.likes.indexOf(k);if(i>=0)S.likes.splice(i,1);else if(S.likes.length<3)S.likes.push(k);render();const f=document.querySelector(`[data-like="${k}"]`);if(f)f.focus();return}
+  if(e.target.closest("#next")){clearTimeout(adv);next();return}
+  if(e.target.closest("#back")){clearTimeout(adv);S.step--;render();focusQ();return}
+  const act=e.target.closest("[data-act]");
+  if(!act)return;
+  const a=act.dataset.act;
+  if(a==="edit"){S.view="quiz";S.step=steps().length-1;render();focusQ()}
+  else if(a==="new"){S=blank();render();$("main").scrollIntoView({behavior:"smooth"})}
+  else if(a==="more"){S.page++;render();$("#results").scrollIntoView({behavior:"smooth"})}
+  else if(a==="copy"){
+    const txt=`Gift ideas for ${nm()||"them"}\n`+current.map((o,i)=>`${S.page*12+i+1}. ${o.g.n} (about $${o.g.p})`).join("\n");
+    const fall=()=>{const w=$("#copywrap");w.innerHTML=`<textarea id="copybox" readonly></textarea>`;const t=$("#copybox");t.value=txt;t.select()};
+    try{navigator.clipboard.writeText(txt).then(()=>{act.textContent="Copied";setTimeout(()=>{act.textContent="Copy list"},1600)},fall)}catch(err){fall()}
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="nm"){S.name=e.target.value;save()}
+  if(e.target.id==="dt"){S.detail=e.target.value;const nb=$("#next");if(nb)nb.textContent=S.detail.trim()?"Show my gifts":"Skip and show my gifts";save()}
+  if(e.target.id==="cr"){
+    S.close=+e.target.value;S.touched=true;
+    const b=B(),t=tier();
+    $("#cnum").textContent=S.close;$("#ctier").textContent=TIERS[b][t];
+    [...$("#scale").children].forEach((d,i)=>d.classList.toggle("on",i===t));
+  }
+});
+document.addEventListener("change",e=>{if(e.target.id==="cr"){track(steps());save()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="nm"||e.target.id==="dt")){e.preventDefault();next()}});
+const sn=$("#snow");let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+sn.innerHTML=Array.from({length:34},()=>{const z=(3+rnd()*5).toFixed(1);return `<i style="left:${(rnd()*100).toFixed(1)}%;width:${z}px;height:${z}px;opacity:${(.45+rnd()*.5).toFixed(2)};animation-duration:${(10+rnd()*12).toFixed(1)}s;animation-delay:-${(rnd()*20).toFixed(1)}s"></i>`}).join("");
+window.claude?.hot?.snapshot?.(()=>({S}));
+const startApp=d=>{load(d);render()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(startApp);else startApp(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
