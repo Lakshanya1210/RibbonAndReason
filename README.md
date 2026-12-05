@@ -163,7 +163,5 @@ Gifts are in the `RAW` list inside the `<script id="logic">` section. Each row l
 - Shareable wishlist link
 - Real product links
 
----
 
-**Created by:** Sanjana
-**Built with:** HTML, CSS and JavaScript, with help from Claude (AI assistant) for coding and testing.
+
